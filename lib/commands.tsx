@@ -128,7 +128,7 @@ export const commands: Record<string, Command> = {
                 <p>
                   <span className="text-yellow-400">commit {m.hash}</span>
                   {i === 0 && (
-                    <span className="text-cyan-400"> (HEAD -&gt; main</span>
+                    <span className="text-cyan-400"> (HEAD -&gt; main)</span>
                   )}
                 </p>
                 <p>Author: Jakob</p>

@@ -6,11 +6,21 @@ export type Milestone = {
 };
 
 export const timeline: Milestone[] = [
-  { date: "2026-11", type: "feat", message: "built this portfolio" },
+  { date: "2026-11", type: "feat", message: "Built this portfolio" },
   {
     date: "2026-10",
     type: "feat",
-    message: "built my own flashcard trainer",
+    message: "Built my own flashcard trainer",
     project: "Vocabulator",
+  },
+  {
+    date: "2026-09",
+    type: "feat",
+    message: "Built my first PCB, an hackpad",
+  },
+  {
+    date: "2026-09",
+    type: "event",
+    message: "Joined Hackclub, most amazing community of all time.",
   },
 ];
