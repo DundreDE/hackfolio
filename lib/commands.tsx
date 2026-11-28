@@ -1,6 +1,8 @@
 import Me from "@/app/components/Me";
 import { projects } from "@/data/projects";
+import { timeline } from "@/data/timeline";
 import type { ReactNode } from "react";
+import { shortHash } from "./hash";
 import { StatsCommand } from "./stats";
 
 type Command = {
@@ -8,6 +10,25 @@ type Command = {
   run: (args: string[]) => ReactNode;
   complete?: (args: string[]) => string[];
   hidden?: boolean;
+};
+
+const withHash = timeline.map((m) => ({
+  ...m,
+  hash: shortHash(m.date + m.message),
+}));
+
+function formatDate(d: string) {
+  const [y, m] = d.split("-").map(Number);
+  return new Date(y, m - 1).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+}
+
+const typeColor: Record<string, string> = {
+  feat: "text-green-400",
+  fix: "text-red-400",
+  event: "text-green-400",
 };
 
 export const commands: Record<string, Command> = {
@@ -80,6 +101,67 @@ export const commands: Record<string, Command> = {
         </a>
       </ul>
     ),
+  },
+
+  git: {
+    desc: "git log shows my timeline",
+    complete: () => ["log", "log --oneline", "show"],
+    run: ([sub, ...rest]) => {
+      if (sub === "log" && rest[0] === "--oneline") {
+        return (
+          <ul>
+            {withHash.map((m) => (
+              <li key={m.hash}>
+                <span className="text-yellow-400">{m.hash}</span>{" "}
+                <span className={typeColor[m.type]}>{m.type}:</span> {m.message}
+              </li>
+            ))}
+          </ul>
+        );
+      }
+
+      if (sub === "log") {
+        return (
+          <div className="space-y-4">
+            {withHash.map((m, i) => (
+              <div key={m.hash}>
+                <p>
+                  <span className="text-yellow-400">commit {m.hash}</span>
+                  {i === 0 && (
+                    <span className="text-cyan-400"> (HEAD -&gt; main</span>
+                  )}
+                </p>
+                <p>Author: Jakob</p>
+                <p>Date: {formatDate(m.date)}</p>
+                <p className="mt-1 pl-4">
+                  <span className={typeColor[m.type]}>{m.type}:</span>{" "}
+                  {m.message}
+                </p>
+              </div>
+            ))}
+          </div>
+        );
+      }
+
+      if (sub === "show") {
+        const m = withHash.find((x) => x.hash.startsWith(rest[0] ?? "-"));
+        if (!m) return `fatal: bad object ${rest[0] ?? ""}`;
+        return (
+          <div>
+            <p className="text-yellow-400">commit {m.hash}</p>
+            <p>Date: {formatDate(m.date)}</p>
+            <p className="mt-1">
+              {m.type}: {m.message}
+            </p>
+            {m.project && (
+              <p className="mt-1"> run: ls {m.project}, for details</p>
+            )}
+          </div>
+        );
+      }
+
+      return "usage: git log [--oneline] | git show <hash>";
+    },
   },
   ls: {
     desc: "List projects and (projects <name> for a closer look",
