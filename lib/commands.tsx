@@ -169,7 +169,7 @@ export const commands: Record<string, Command> = {
     run: (args) => docker(args),
   },
   ls: {
-    desc: "List projects and (projects <name> for a closer look",
+    desc: "List projects and ls <projectname> for a closer look",
     complete: () => projects.map((p) => p.short_name),
     run: ([short_name]) => {
       if (!short_name) {
