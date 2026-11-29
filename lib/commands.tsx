@@ -2,6 +2,7 @@ import Me from "@/app/components/Me";
 import { projects } from "@/data/projects";
 import { timeline } from "@/data/timeline";
 import type { ReactNode } from "react";
+import { docker } from "./docker";
 import { shortHash } from "./hash";
 import { StatsCommand } from "./stats";
 
@@ -162,6 +163,10 @@ export const commands: Record<string, Command> = {
 
       return "usage: git log [--oneline] | git show <hash>";
     },
+  },
+  docker: {
+    desc: "My projects as containers (try docker ps -a)",
+    run: (args) => docker(args),
   },
   ls: {
     desc: "List projects and (projects <name> for a closer look",
