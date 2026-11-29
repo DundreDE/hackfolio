@@ -130,7 +130,7 @@ export function docker(args: string[]) {
       const json = {
         Id: shortHash(p.short_name),
         Name: p.name,
-        State: { Status: p.status, Runnning: stateOf(p.status).running },
+        State: { Status: p.status, Running: stateOf(p.status).running },
         Created: createdOf(p.short_name),
         Config: { Description: p.description, Stack: p.stack },
         Links: p.links.map((l) => l.href),
